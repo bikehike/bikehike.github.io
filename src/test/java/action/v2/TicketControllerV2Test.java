@@ -1,4 +1,4 @@
-package action.v3;
+package action.v2;
 
 import model.Ticket;
 import org.junit.jupiter.api.Assertions;
@@ -9,7 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import service.TicketServiceSpring;
+import service.TicketService;
 
 import javax.servlet.ServletOutputStream;
 import javax.servlet.WriteListener;
@@ -19,11 +19,13 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Collections;
 
+import static org.mockito.Mockito.when;
+
 @ExtendWith(MockitoExtension.class)
 class TicketControllerV2Test {
 
     @Mock
-    private TicketServiceSpring service;
+    private TicketService service;
 
     @Mock
     private HttpServletRequest request;
@@ -75,12 +77,15 @@ class TicketControllerV2Test {
                 "OPEN"
         );
 
-        Mockito.when(service.getTickets())
+        when(request.getParameter("status")).thenReturn("OPEN");
+        when(request.getParameter("assignee")).thenReturn("Robert");
+
+        Mockito.when(service.getTickets("OPEN", "Robert"))
                 .thenReturn(Collections.singletonList(ticket));
 
         controller.index();
 
-        Mockito.verify(service).getTickets();
+        Mockito.verify(service).getTickets("OPEN", "Robert");
         Mockito.verify(response).setStatus(HttpServletResponse.SC_OK);
 
         Assertions.assertTrue(responseBody.toString().contains("Fix login issue"));
@@ -147,7 +152,7 @@ class TicketControllerV2Test {
         ticket.setAssignee("Robert");
         ticket.setStatus("CLOSED");
 
-        Mockito.when(service.updateTicket(id, ticket)).thenReturn(ticket);
+        Mockito.when(service.updateTicket(id, ticket)).thenReturn(true);
 
         controller.update();
 
@@ -174,12 +179,15 @@ class TicketControllerV2Test {
     @Test
     void indexReturnsEmptyArrayWhenNoTicketsExist() throws Exception {
 
-        Mockito.when(service.getTickets())
+        when(request.getParameter("status")).thenReturn("OPEN");
+        when(request.getParameter("assignee")).thenReturn("Robert");
+
+        Mockito.when(service.getTickets("OPEN", "Robert"))
                 .thenReturn(Collections.emptyList());
 
         controller.index();
 
-        Mockito.verify(service).getTickets();
+        Mockito.verify(service).getTickets("OPEN", "Robert");
 
         Assertions.assertEquals("[]", responseBody.toString().trim());
     }
