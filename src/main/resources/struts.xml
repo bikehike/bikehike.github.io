@@ -23,11 +23,11 @@
 
     <!-- index.jsp -->
     <package name="index" namespace="/" extends="struts-default">
-        <action name="index" class="action.ui.IndexController">
+        <action name="index" class="action.v4.IndexController">
             <result name="success">/WEB-INF/jsp/ticketList.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="api/v4/ticket/*" class="action.ui.EditController">
+        <action name="api/v4/ticket/*" class="action.v4.EditController">
             <param name="id">{1}</param>
             <result name="redirect">/index.jsp</result>
             <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
@@ -37,7 +37,7 @@
 		        <param name="status">204</param>
 		    </result>
         </action>
-        <action name="api/v4/ticket/*/status/*" class="action.ui.EditController">
+        <action name="api/v4/ticket/*/status/*" class="action.v4.EditController">
             <param name="id">{1}</param>
             <param name="status">{2}</param>
             <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->

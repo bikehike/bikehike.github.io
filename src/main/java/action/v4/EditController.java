@@ -1,4 +1,4 @@
-package action.ui;
+package action.v4;
 
 import com.google.common.collect.ImmutableList;
 import com.opensymphony.xwork2.ActionContext;
