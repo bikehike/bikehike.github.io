@@ -38,8 +38,9 @@
             <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="save-status/*" class="action.ui.EditController">
+        <action name="save-status/*/*" class="action.ui.EditController">
             <param name="id">{1}</param>
+            <param name="status">{2}</param>
             <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
 		    <result name="success" type="httpheader">
 		        <param name="status">204</param>

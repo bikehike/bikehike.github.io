@@ -100,6 +100,12 @@ public class EditController extends ActionSupport implements ServletRequestAware
                     }
                     break;
 
+                case "PATCH":
+                    log.info("actionName={} request-status={}",actionName, request.getParameter("status"));
+                    ticket.setStatus(status);
+                    service.updateTicket(id, ticket);
+                    break;
+
                 case "DELETE":
                     service.deleteTicket(id);
                     break;

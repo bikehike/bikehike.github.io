@@ -15,7 +15,7 @@
 <s:url var="contextUrl" value="/"/>
 <script>
 	const contextUrl = '<s:property value="#contextUrl"/>';
-
+	
     function deleteTicket(id) {
         $.ajax({
             url: `${contextUrl}delete-ticket/` + encodeURIComponent(id),
@@ -30,12 +30,11 @@
             }
           });
     }
-
+ 
     function saveStatus(id, status) {
         $.ajax({
-            url: `${contextUrl}save-status/` + encodeURIComponent(id),
-            method: 'POST',
-            data: {status},
+            url: `${contextUrl}save-status/` + encodeURIComponent(id) + '/' + encodeURIComponent(status),
+            method: 'PATCH',
             success: (response) => {
               // Remove the item from the UI or redirect
               console.log('Patched:', response);

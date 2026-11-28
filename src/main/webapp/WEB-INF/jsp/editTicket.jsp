@@ -45,4 +45,3 @@
 		window.location.href = contextUrl;
     });
 </script>
-<s:debug />
