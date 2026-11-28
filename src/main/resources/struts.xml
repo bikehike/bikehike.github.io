@@ -27,28 +27,18 @@
             <result name="success">/WEB-INF/jsp/ticketList.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="add-ticket/*" class="action.ui.EditController">
-            <result name="redirect">/index.jsp</result>
+        <action name="api/v4/ticket/*" class="action.ui.EditController">
+            <param name="id">{1}</param>
             <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
-        </action>
-        <action name="edit-ticket/*" class="action.ui.EditController">
-            <param name="id">{1}</param>
-            <result name="redirect">/index.jsp</result>
-            <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
-            <result name="error">/WEB-INF/jsp/error.jsp</result>
-        </action>
-        <action name="save-status/*/*" class="action.ui.EditController">
-            <param name="id">{1}</param>
-            <param name="status">{2}</param>
             <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
-		    <result name="success" type="httpheader">
+		    <result name="success-ajax" type="httpheader">
 		        <param name="status">204</param>
 		    </result>
-            <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="delete-ticket/*" class="action.ui.EditController">
+        <action name="api/v4/ticket/*/status/*" class="action.ui.EditController">
             <param name="id">{1}</param>
+            <param name="status">{2}</param>
             <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
 		    <result name="success" type="httpheader">
 		        <param name="status">204</param>

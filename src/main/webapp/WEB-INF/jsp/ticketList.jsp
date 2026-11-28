@@ -18,7 +18,7 @@
 	
     function deleteTicket(id) {
         $.ajax({
-            url: `${contextUrl}delete-ticket/` + encodeURIComponent(id),
+            url: `${contextUrl}api/v4/ticket/` + encodeURIComponent(id),
             method: 'DELETE',
             success: (response) => {
               // Remove the item from the UI or redirect
@@ -33,7 +33,7 @@
  
     function saveStatus(id, status) {
         $.ajax({
-            url: `${contextUrl}save-status/` + encodeURIComponent(id) + '/' + encodeURIComponent(status),
+            url: `${contextUrl}api/v4/ticket/` + encodeURIComponent(id) + '/status/' + encodeURIComponent(status),
             method: 'PATCH',
             success: (response) => {
               // Remove the item from the UI or redirect
@@ -48,13 +48,13 @@
 
     $('#el-add-btn').off('click').on('click', (e) => {
         if (e) e.preventDefault();
-        window.location.href = '${contextUrl}add-ticket';
+        window.location.href = '${contextUrl}api/v4/ticket';
     });
 
     $('.el-edit').off('click').on('click', (e) => {
         if (e) e.preventDefault();
         const id = $(e.currentTarget).data('id');
-        window.location.href = '${contextUrl}edit-ticket/' + encodeURIComponent(id);
+        window.location.href = '${contextUrl}api/v4/ticket/' + encodeURIComponent(id);
     });
 
     $('.el-status-change').off('change').on('change', (e) => {

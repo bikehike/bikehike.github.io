@@ -27,7 +27,7 @@
 	const contextUrl = '<s:property value="#contextUrl"/>';
     function saveTicket(ticket) {
         $.ajax({
-            url: `${contextUrl}edit-ticket/` + encodeURIComponent(id),
+            url: `${contextUrl}api/v4/ticket/` + encodeURIComponent(id),
             method: 'PUT',
             success: (response) => {
               // Save the item from the UI or redirect

@@ -17,118 +17,118 @@ import java.util.List;
 @Slf4j
 public class EditController extends ActionSupport implements ServletRequestAware {
 
-    private HttpServletRequest request;
+	private HttpServletRequest request;
 
-    @Getter
-    @Setter
-    private Ticket ticket;
+	@Getter
+	@Setter
+	private Ticket ticket;
 
-    @Getter
-    @Setter
-    private Ticket updated = new Ticket();
+	@Getter
+	@Setter
+	private Ticket updated = new Ticket();
 
-    @Getter
-    @Setter
-    private Long id;
+	@Getter
+	@Setter
+	private Long id;
 
-    @Getter
-    @Setter
-    private String status;
+	@Getter
+	@Setter
+	private String status;
 
-    @Getter
-    @Setter
-    private List<String> statusOptions = ImmutableList.of("Open", "In-Progress", "Resolved", "Re-opened", "Deployed", "Closed");
+	@Getter
+	@Setter
+	private List<String> statusOptions = ImmutableList.of("Open", "In-Progress", "Resolved", "Re-opened", "Deployed",
+			"Closed");
 
-    @Getter
-    @Setter
-    private List<String> assigneeOptions = ImmutableList.of("Robert", "Scott", "John", "Sandy", "Brian", "Billy");
+	@Getter
+	@Setter
+	private List<String> assigneeOptions = ImmutableList.of("Robert", "Scott", "John", "Sandy", "Brian", "Billy");
 
-    @Setter
-    private TicketServiceSpring service;
+	@Setter
+	private TicketServiceSpring service;
 
-    public EditController(TicketServiceSpring service) {
-        this.service = service;
-    }
+	public EditController(TicketServiceSpring service) {
+		this.service = service;
+	}
 
+	@Override
+	public String execute() {
 
-    @Override
-    public String execute() {
+		log.info("execute");
 
-        log.info("execute");
-        
-        String result = "success";
+		String result = "success";
 
-        try {
-            request.setCharacterEncoding("UTF-8");
+		try {
+			request.setCharacterEncoding("UTF-8");
 
-            initializeDatabase();
+			initializeDatabase();
 
-            String method = request.getMethod();
-            String actionName = ActionContext.getContext().getActionInvocation().getProxy().getActionName();
+			String method = request.getMethod();
+			String actionName = ActionContext.getContext().getActionInvocation().getProxy().getActionName();
 
-            log.info("method={} id={} actionName={} ticket={}", method, id, actionName, ticket);
-            
-            if ("GET".equals(method) && actionName.startsWith("add-ticket")) {
-            	return "success";
-            } else if ("POST".equals(method) && actionName.startsWith("add-ticket")) {
-            	log.debug("add-ticket POST id not required");
-            } else {
-            	validateId();
-            }
+			log.info("method={} id={} actionName={} ticket={}", method, id, actionName, ticket);
 
-            switch (method) {
+			if ("GET".equals(method) && id == null) {
+				return "success";
+			} else if ("POST".equals(method) && id == null) {
+				log.debug("add ticket POST id not required");
+			} else {
+				validateId();
+			}
 
-                case "GET":
-                    break;
+			switch (method) {
 
-                case "POST":
-                	Ticket posted;
-                    log.info("actionName={} request-status={}",actionName, request.getParameter("status"));
-                    if (actionName.startsWith("save-status")) {
-                        ticket.setStatus(status);
-                        posted = ticket;
-                        service.updateTicket(id, posted);
-                    } else {
-                        posted = new Ticket();
-                        updateTicket(posted);
-                        result = "redirect";
-                        if (actionName.startsWith("add-ticket")) {
-                        	service.createTicket(posted);
-                        } else {
-                        	service.updateTicket(id, posted);	
-                        }
-                    }
-                    break;
+			case "GET":
+				break;
 
-                case "PATCH":
-                    log.info("actionName={} request-status={}",actionName, request.getParameter("status"));
-                    ticket.setStatus(status);
-                    service.updateTicket(id, ticket);
-                    break;
+			case "POST":
+				Ticket posted;
+				log.info("actionName={} request-status={}", actionName, request.getParameter("status"));
+				if (actionName.startsWith("save-status")) {
+					ticket.setStatus(status);
+					posted = ticket;
+					service.updateTicket(id, posted);
+				} else {
+					posted = new Ticket();
+					updateTicket(posted);
+					result = "redirect";
+					if (id == null) {
+						service.createTicket(posted);
+					} else {
+						service.updateTicket(id, posted);
+					}
+				}
+				break;
 
-                case "DELETE":
-                    service.deleteTicket(id);
-                    break;
+			case "PATCH":
+				log.info("actionName={} request-status={}", actionName, request.getParameter("status"));
+				ticket.setStatus(status);
+				service.updateTicket(id, ticket);
+				break;
 
-                default:
-                    return "error";
-            }
+			case "DELETE":
+				service.deleteTicket(id);
+				result = "success-ajax";
+				break;
 
-        } catch (Exception e) {
-            log.error("{}",e.getMessage(),e);
-            return "error";
-        }
+			default:
+				return "error";
+			}
 
-        log.info("ticket={}",ticket);
+		} catch (Exception e) {
+			log.error("{}", e.getMessage(), e);
+			return "error";
+		}
 
-        return result;
-    }
+		log.info("result={} ticket={}", result, ticket);
 
+		return result;
+	}
 
 	private void validateId() throws Exception {
 		// validate id
 		if (id == null || id <= 0) {
-		    throw new IllegalArgumentException("id is required");
+			throw new IllegalArgumentException("id is required");
 		}
 
 		loadTicket(id);
@@ -136,71 +136,36 @@ public class EditController extends ActionSupport implements ServletRequestAware
 		log.info("loaded ticket={}", ticket);
 	}
 
-    private void updateTicket(Ticket updated) {
-        String summary = request.getParameter("summary");
-        if (summary != null && !summary.equals(updated.getSummary())) {
-            log.info("summary changed");
-            updated.setSummary(summary);
-        }
-        String assignee = request.getParameter("assignee");
-        if (assignee != null && !assignee.equals(updated.getAssignee())) {
-            log.info("assignee changed");
-            updated.setAssignee(assignee);
-        }
-        String status = request.getParameter("status");
-        if (status != null && !status.equals(updated.getStatus())) {
-            log.info("status changed");
-            updated.setStatus(status);
-        }
-    }
+	private void updateTicket(Ticket updated) {
+		String summary = request.getParameter("summary");
+		if (summary != null && !summary.equals(updated.getSummary())) {
+			log.info("summary changed");
+			updated.setSummary(summary);
+		}
+		String assignee = request.getParameter("assignee");
+		if (assignee != null && !assignee.equals(updated.getAssignee())) {
+			log.info("assignee changed");
+			updated.setAssignee(assignee);
+		}
+		String status = request.getParameter("status");
+		if (status != null && !status.equals(updated.getStatus())) {
+			log.info("status changed");
+			updated.setStatus(status);
+		}
+	}
 
-    protected void initializeDatabase() {
-        Database.initialize();
-    }
+	protected void initializeDatabase() {
+		Database.initialize();
+	}
 
-    private void loadTicket(long id) throws Exception {
-        log.info("loadTicket b4 ticket={}", ticket);
-        ticket = service.getTicket(id);
-    }
+	private void loadTicket(long id) throws Exception {
+		log.info("loadTicket b4 ticket={}", ticket);
+		ticket = service.getTicket(id);
+	}
 
-    private Long extractId() {
-
-        String path = request.getRequestURI();
-
-        if (path == null) {
-            return null;
-        }
-
-        String[] parts = path.split("/");
-
-        String last = parts[parts.length - 1];
-
-        if ("tickets".equals(last) || last.isEmpty()) {
-            return null;
-        }
-
-        try {
-            long id = Long.parseLong(last);
-
-            if (id <= 0) {
-                throw new IllegalArgumentException(
-                        "Ticket ID must be positive"
-                );
-            }
-
-            return id;
-
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(
-                    "Invalid ticket ID"
-            );
-        }
-    }
-
-    @Override
-    public void setServletRequest(HttpServletRequest request) {
-        this.request = request;
-    }
-
+	@Override
+	public void setServletRequest(HttpServletRequest request) {
+		this.request = request;
+	}
 
 }
