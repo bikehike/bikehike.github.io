@@ -26,7 +26,6 @@ import java.util.UUID;
 class TicketControllerIntTest {
     private static final String URL = "http://localhost:10000/api/v2/tickets";
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
     RestTemplate restTemplate;
 
     @BeforeEach
