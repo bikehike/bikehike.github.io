@@ -58,7 +58,7 @@ public class PersistenceConfig {
         // Check the existing database schema; do not modify it.
         properties.put("hibernate.hbm2ddl.auto", "none");
 
-        properties.put("hibernate.show_sql", "false");
+        properties.put("hibernate.show_sql", "true");
         properties.put("hibernate.format_sql", "false");
 
         factory.setJpaProperties(properties);

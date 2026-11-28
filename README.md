@@ -23,7 +23,7 @@ If Docker is installed on your computer, execute:
 
 `docker exec struts2-app sh -c "ls -lah /usr/local/tomcat/logs/"`
 
-`docker exec struts2-app sh -c "grep -n -A 30 -B 10 -E 'SEVERE|Exception|Caused by' /usr/local/tomcat/logs/*"`
+`docker exec struts2-app-render sh -c "grep -n -A 30 -B 10 -E 'SEVERE|Exception|Caused by' /usr/local/tomcat/logs/*"`
 
 `docker exec struts2-app sh -c "env | grep -E 'DB_|DATABASE|JDBC'"`
 

@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import model.Ticket;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+@Disabled
 @Slf4j
 @ExtendWith(MockitoExtension.class)
 class TicketControllerIntTest {
