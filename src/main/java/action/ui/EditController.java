@@ -64,16 +64,17 @@ public class EditController extends ActionSupport implements ServletRequestAware
             initializeDatabase();
 
             String method = request.getMethod();
+            String actionName = ActionContext.getContext().getActionInvocation().getProxy().getActionName();
 
-            log.info("method={} id={} ticket={}", method, id, ticket);
-
-            if (id == null || id <= 0) {
-                throw new IllegalArgumentException("id is required");
+            log.info("method={} id={} actionName={} ticket={}", method, id, actionName, ticket);
+            
+            if ("GET".equals(method) && actionName.startsWith("add-ticket")) {
+            	return "success";
+            } else if ("POST".equals(method) && actionName.startsWith("add-ticket")) {
+            	log.debug("add-ticket POST id not required");
+            } else {
+            	validateId();
             }
-
-            loadTicket(id);
-
-            log.info("method={} ticket={}", method, ticket);
 
             switch (method) {
 
@@ -82,17 +83,21 @@ public class EditController extends ActionSupport implements ServletRequestAware
 
                 case "POST":
                 	Ticket posted;
-                    String actionName = ActionContext.getContext().getActionInvocation().getProxy().getActionName();
                     log.info("actionName={} request-status={}",actionName, request.getParameter("status"));
                     if (actionName.startsWith("save-status")) {
                         ticket.setStatus(status);
                         posted = ticket;
-                    } else {                    	
+                        service.updateTicket(id, posted);
+                    } else {
                         posted = new Ticket();
                         updateTicket(posted);
                         result = "redirect";
+                        if (actionName.startsWith("add-ticket")) {
+                        	service.createTicket(posted);
+                        } else {
+                        	service.updateTicket(id, posted);	
+                        }
                     }
-                    service.updateTicket(id, posted);
                     break;
 
                 case "DELETE":
@@ -112,6 +117,18 @@ public class EditController extends ActionSupport implements ServletRequestAware
 
         return result;
     }
+
+
+	private void validateId() throws Exception {
+		// validate id
+		if (id == null || id <= 0) {
+		    throw new IllegalArgumentException("id is required");
+		}
+
+		loadTicket(id);
+
+		log.info("loaded ticket={}", ticket);
+	}
 
     private void updateTicket(Ticket updated) {
         String summary = request.getParameter("summary");

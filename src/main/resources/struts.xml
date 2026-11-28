@@ -27,15 +27,15 @@
             <result name="success">/WEB-INF/jsp/ticketList.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="edit-ticket/*" class="action.ui.EditController">
-            <param name="id">{1}</param>
+        <action name="add-ticket/*" class="action.ui.EditController">
             <result name="redirect">/index.jsp</result>
             <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
-        <action name="save-ticket/*" class="action.ui.EditController">
+        <action name="edit-ticket/*" class="action.ui.EditController">
             <param name="id">{1}</param>
-            <result name="success">/index.jsp</result>
+            <result name="redirect">/index.jsp</result>
+            <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
             <result name="error">/WEB-INF/jsp/error.jsp</result>
         </action>
         <action name="save-status/*" class="action.ui.EditController">
