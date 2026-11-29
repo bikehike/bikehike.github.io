@@ -28,6 +28,11 @@ If Docker is installed on your computer, execute:
 `docker exec struts2-app sh -c "env | grep -E 'DB_|DATABASE|JDBC'"`
 
 
+#### deploying to google cloud
+`gcloud run deploy struts2-app --source . --region us-west1 --allow-unauthenticated --set-env-vars KEY1=VALUE1,KEY2=VALUE2`
+
+https://struts2-app-346228038770.us-west1.run.app/
+
 #### api urls
 Version 1
 GET /api/v1/tickets
