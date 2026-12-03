@@ -1,93 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<!DOCTYPE struts PUBLIC
-    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
-    "http://struts.apache.org/dtds/struts-2.5.dtd">
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN" "http://struts.apache.org/dtds/struts-2.5.dtd">
 
 <struts>
 
-    <!-- Route v2 through the REST mapper; everything else through normal Struts -->
-    <constant name="struts.mapper.class"
-              value="org.apache.struts2.dispatcher.mapper.PrefixBasedActionMapper"/>
+	<!-- Route v2 through the REST mapper; everything else through normal Struts -->
+	<constant name="struts.mapper.class"
+		value="org.apache.struts2.dispatcher.mapper.PrefixBasedActionMapper" />
 
-    <constant name="struts.mapper.prefixMapping"
-              value="/api/v2:rest,/api/v3:rest,:struts"/>
+	<constant name="struts.mapper.prefixMapping"
+		value="/api/v2:rest,/api/v3:rest,:struts" />
 
-    <constant name="struts.actionProxyFactory"
-              value="prefix"/>
+	<constant name="struts.actionProxyFactory"
+		value="prefix" />
 
-    <constant name="struts.action.extension"
-              value="xhtml,,xml,json,action"/>
+	<constant name="struts.action.extension"
+		value="xhtml,,xml,json,action" />
 
-    <constant name="struts.enable.SlashesInActionNames" value="true"/>
+	<constant name="struts.enable.SlashesInActionNames" value="true" />
 
-    <!-- index.jsp -->
-    <package name="index" namespace="/" extends="struts-default">
-        <action name="index" class="action.v4.IndexController">
-            <result name="success">/WEB-INF/jsp/ticketList.jsp</result>
-            <result name="error">/WEB-INF/jsp/error.jsp</result>
-        </action>
-        <action name="api/v4/ticket/*" class="action.v4.EditController">
-            <param name="id">{1}</param>
-            <result name="redirect">/index.jsp</result>
-            <result name="success">/WEB-INF/jsp/editTicket.jsp</result>
-            <result name="error">/WEB-INF/jsp/error.jsp</result>
-            <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
-		    <result name="success-ajax" type="httpheader">
-		        <param name="status">204</param>
-		    </result>
-        </action>
-        <action name="api/v4/ticket/*/status/*" class="action.v4.EditController">
-            <param name="id">{1}</param>
-            <param name="status">{2}</param>
-            <!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
-		    <result name="success" type="httpheader">
-		        <param name="status">204</param>
-		    </result>
-            <result name="error">/WEB-INF/jsp/error.jsp</result>
-        </action>
-    </package>
+	<!-- index.jsp -->
+	<package name="index" namespace="/" extends="struts-default">
+		<action name="index" class="action.v4.IndexController">
+			<result name="success">/WEB-INF/jsp/ticketList.jsp</result>
+			<result name="error">/WEB-INF/jsp/error.jsp</result>
+		</action>
+		<action name="api/v4/ticket/*" class="action.v4.EditController">
+			<param name="id">{1}</param>
+			<result name="redirect">/index.jsp</result>
+			<result name="success">/WEB-INF/jsp/editTicket.jsp</result>
+			<result name="error">/WEB-INF/jsp/error.jsp</result>
+			<!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
+			<result name="success-ajax" type="httpheader">
+				<param name="status">204</param>
+			</result>
+		</action>
+		<action name="api/v4/ticket/*/status/*" class="action.v4.EditController">
+			<param name="id">{1}</param>
+			<param name="status">{2}</param>
+			<!-- Option A: Return a 200 OK or 204 No Content with no JSP -->
+			<result name="success" type="httpheader">
+				<param name="status">204</param>
+			</result>
+			<result name="error">/WEB-INF/jsp/error.jsp</result>
+		</action>
+	</package>
 
-    <!-- API v1: existing controller -->
-    <package name="ticket-api-v1"
-             namespace="/api/v1"
-             extends="struts-default">
+	<!-- API v1: existing controller -->
+	<package name="ticket-api-v1"
+		namespace="/api/v1"
+		extends="struts-default">
 
-        <!-- Preserve your existing v1 action mapping -->
-        <action name="tickets"
-                class="action.v1.TicketController"/>
-    </package>
+		<!-- Preserve your existing v1 action mapping -->
+		<action name="tickets"
+			class="action.v1.TicketController" />
+	</package>
 
 
-    <!-- API v2: REST plugin -->
-    <package name="ticket-api-v2"
-             namespace="/api/v2"
-             extends="rest-default">
+	<!-- API v2: REST plugin -->
+	<package name="ticket-api-v2"
+		namespace="/api/v2"
+		extends="rest-default">
 
-        <action name="tickets"
-                class="action.v2.TicketController"/>
-    </package>
+		<action name="tickets"
+			class="action.v2.TicketController" />
+	</package>
 
-    <!-- API v3: REST plugin -->
-    <package name="ticket-api-v3"
-             namespace="/api/v3"
-             extends="rest-default">
+	<!-- API v3: REST plugin -->
+	<package name="ticket-api-v3"
+		namespace="/api/v3"
+		extends="rest-default">
 
-        <action name="tickets"
-                class="action.v3.TicketController"/>
-    </package>
-    
-    <package name="ticket-api-v3-lookup"
-         namespace="/api/v3/tickets"
-         extends="rest-default">
+		<action name="tickets"
+			class="action.v3.TicketController" />
+	</package>
 
-    <action name="statuses"
-            class="action.v3.TicketStatusController"
-            method="statuses"/>
+	<package name="api-v3-statuses"
+		namespace="/api/v3"
+		extends="rest-default">
 
-    <action name="assignees"
-            class="action.v3.TicketAssigneeController"
-            method="assignees"/>
-</package>
+		<action name="statuses"
+			class="action.v3.TicketStatusController"/>
+
+	</package>
+
+	<package name="api-v3-assignees"
+		namespace="/api/v3"
+		extends="rest-default">
+
+		<action name="assignees"
+			class="action.v3.TicketAssigneeController"/>
+	</package>
 
 </struts>

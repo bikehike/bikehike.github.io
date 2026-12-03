@@ -86,7 +86,7 @@ public class TicketController extends ActionSupport
         return handle(() -> {
             Long ticketId = parseId();
 
-            if (ticket.getId() == null) {
+			if (ticketId == null) {
                 sendError(404, "Ticket not found");
                 return;
             }
