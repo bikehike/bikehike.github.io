@@ -68,7 +68,7 @@
                 class="action.v2.TicketController"/>
     </package>
 
-    <!-- API v2: REST plugin -->
+    <!-- API v3: REST plugin -->
     <package name="ticket-api-v3"
              namespace="/api/v3"
              extends="rest-default">
@@ -76,5 +76,18 @@
         <action name="tickets"
                 class="action.v3.TicketController"/>
     </package>
+    
+    <package name="ticket-api-v3-lookup"
+         namespace="/api/v3/tickets"
+         extends="rest-default">
+
+    <action name="statuses"
+            class="action.v3.TicketStatusController"
+            method="statuses"/>
+
+    <action name="assignees"
+            class="action.v3.TicketAssigneeController"
+            method="assignees"/>
+</package>
 
 </struts>
