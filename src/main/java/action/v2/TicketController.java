@@ -1,20 +1,23 @@
 package action.v2;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.opensymphony.xwork2.ActionSupport;
-import com.opensymphony.xwork2.ModelDriven;
-import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
-import model.Ticket;
-import org.apache.struts2.interceptor.ServletRequestAware;
-import org.apache.struts2.interceptor.ServletResponseAware;
-import service.TicketService;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.struts2.interceptor.ServletRequestAware;
+import org.apache.struts2.interceptor.ServletResponseAware;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.opensymphony.xwork2.ActionSupport;
+import com.opensymphony.xwork2.ModelDriven;
+
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import model.Ticket;
+import service.TicketService;
 
 @Slf4j
 public class TicketController extends ActionSupport

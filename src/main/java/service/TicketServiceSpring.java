@@ -1,11 +1,12 @@
 package service;
 
-import dao.TicketRepository;
-import model.Ticket;
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import dao.TicketRepository;
+import model.Ticket;
 
 @Service
 @Transactional

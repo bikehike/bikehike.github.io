@@ -1,18 +1,22 @@
 package action.v4;
 
-import com.google.common.collect.ImmutableList;
+import java.util.List;
+
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.struts2.interceptor.ServletRequestAware;
+
 import com.opensymphony.xwork2.ActionContext;
 import com.opensymphony.xwork2.ActionSupport;
+
+import action.v3.TicketAssigneeController;
+import action.v3.TicketStatusController;
 import dao.Database;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import model.Ticket;
-import org.apache.struts2.interceptor.ServletRequestAware;
 import service.TicketServiceSpring;
-
-import javax.servlet.http.HttpServletRequest;
-import java.util.List;
 
 @Slf4j
 public class EditController extends ActionSupport implements ServletRequestAware {
@@ -37,12 +41,11 @@ public class EditController extends ActionSupport implements ServletRequestAware
 
 	@Getter
 	@Setter
-	private List<String> statusOptions = ImmutableList.of("Open", "In-Progress", "Resolved", "Re-opened", "Deployed",
-			"Closed");
+	private List<String> statusOptions = TicketStatusController.getStatusOptions();
 
 	@Getter
 	@Setter
-	private List<String> assigneeOptions = ImmutableList.of("Robert", "Scott", "John", "Sandy", "Brian", "Billy");
+	private List<String> assigneeOptions = TicketAssigneeController.getAssigneeOptions();
 
 	@Setter
 	private TicketServiceSpring service;

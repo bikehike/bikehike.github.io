@@ -1,20 +1,25 @@
 package action.v3;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.opensymphony.xwork2.ActionSupport;
-import com.opensymphony.xwork2.ModelDriven;
-import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
-import model.Ticket;
-import org.apache.struts2.interceptor.ServletRequestAware;
-import org.apache.struts2.interceptor.ServletResponseAware;
-import service.TicketServiceSpring;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+
+import org.apache.struts2.interceptor.ServletRequestAware;
+import org.apache.struts2.interceptor.ServletResponseAware;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.opensymphony.xwork2.ActionSupport;
+import com.opensymphony.xwork2.ModelDriven;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
+import model.Ticket;
+import service.TicketServiceSpring;
 
 @Slf4j
 public class TicketController extends ActionSupport
@@ -33,6 +38,14 @@ public class TicketController extends ActionSupport
     public TicketController(TicketServiceSpring service) {
         this.service = service;
     }
+    
+	@Getter
+	@Setter
+	private List<String> statusOptions = TicketStatusController.getStatusOptions();
+
+	@Getter
+	@Setter
+	private List<String> assigneeOptions = TicketAssigneeController.getAssigneeOptions();
 
     @Override
     public Ticket getModel() {
@@ -42,9 +55,6 @@ public class TicketController extends ActionSupport
     // GET /api/tickets
     public String index() {
         return handle(() -> {
-            String status = request.getParameter("status");
-            String assignee = request.getParameter("assignee");
-
             sendJson(200, service.getTickets());
         });
     }

@@ -1,10 +1,10 @@
 package service;
 
-import dao.TicketDao;
-import model.Ticket;
-
 import java.sql.SQLException;
 import java.util.List;
+
+import dao.TicketDao;
+import model.Ticket;
 
 public class TicketService {
 

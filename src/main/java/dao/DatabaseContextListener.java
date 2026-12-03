@@ -1,9 +1,9 @@
 package dao;
 
-import lombok.extern.slf4j.Slf4j;
-
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
+
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class DatabaseContextListener

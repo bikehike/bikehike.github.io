@@ -1,21 +1,24 @@
 package action.v4;
 
-import com.google.common.collect.ImmutableList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.struts2.interceptor.ServletRequestAware;
+import org.apache.struts2.interceptor.ServletResponseAware;
+
 import com.opensymphony.xwork2.ActionSupport;
+
+import action.v3.TicketStatusController;
 import dao.Database;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import model.Ticket;
-import org.apache.struts2.interceptor.ServletRequestAware;
-import org.apache.struts2.interceptor.ServletResponseAware;
 import service.TicketServiceSpring;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 
 @Slf4j
 public class IndexController extends ActionSupport
@@ -30,7 +33,7 @@ public class IndexController extends ActionSupport
 
     @Getter
     @Setter
-    private List<String> statusOptions = ImmutableList.of("Open", "In-Progress", "Resolved", "Re-opened", "Deployed", "Closed");
+    private List<String> statusOptions = TicketStatusController.getStatusOptions();
 
     @Setter
     private TicketServiceSpring service;
